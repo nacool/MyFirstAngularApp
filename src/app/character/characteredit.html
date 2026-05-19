@@ -1,0 +1,19 @@
+<form>
+  <label>
+    Name:
+    <input type="text" [formField]="editCharacterForm.name" />
+  </label>
+  <label>
+    Date of Birth:
+    <input type="date" [formField]="editCharacterForm.dateOfBirth" />
+  </label>
+  <label>
+    Ancestry:
+    <input type="text" [formField]="editCharacterForm.ancestry" />
+  </label>
+
+  <p>Hello {{ editCharacterForm.name().value() }}!</p>
+  <p>Date of Birth: {{ editCharacterForm.dateOfBirth().value() }}</p>
+  <p>Ancestry: {{ editCharacterForm.ancestry().value() }}</p>
+
+</form>

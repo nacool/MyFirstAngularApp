@@ -1,0 +1,52 @@
+<app-loader></app-loader>
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Character List</h2>
+    <div>
+      <input type="text" class="form-control d-inline-block w-auto" placeholder="Search..." [value]="searchTerm()" (input)="searchTerm.set($event.target.value)" />
+      <!-- <select class="form-select d-inline-block w-auto ms-2" [ngModel]="sortOption()" (ngModelChange)="sortOption.set($event.target.value)">
+        <option value="">Sort By</option>
+        <option value="name">Name</option>
+        <option value="age">Age</option>
+        <option value="power">Power Level</option>
+      </select> -->
+    </div>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    @for(character of filteredCharacters(); track character.id) {
+      <div class="col">
+        <div class="card h-100">
+          <div class="image-container" style="aspect-ratio: 2/3; overflow: hidden;">
+            @if(character.image) {
+            <img
+              [ngSrc]="character.image"
+              width="270"
+              height="335"
+              class="w-100 h-100"
+              [style.object-fit]="'cover'"
+              loading="lazy"
+              decoding="async"
+              [alt]="character.name"
+            />} @else {
+              <div class="d-flex align-items-center justify-content-center bg-secondary text-white h-100">
+                No Image
+              </div>
+            }
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">{{ character.name }}</h5>
+            <p class="card-text">Date of birth: {{ character.dateOfBirth }}</p>
+            <p class="card-text">Ancestry: {{ character.ancestry }}</p>
+            <button class="btn btn-success me-2" (click)="viewCharacterDetails(character.id)">View Details</button>
+            <button class="btn btn-primary me-2" (click)="editCharacter(character.id)">Edit</button>
+          </div>
+        </div>
+      </div>
+    }   
+    
+  </div>
+  <div class="d-flex justify-content-center mt-4">
+    <app-pagination [currentPage]="currentPage()" [totalPages]="totalPages" (pageChanged)="currentPage.set($event)"></app-pagination>
+  </div>
+</div>
