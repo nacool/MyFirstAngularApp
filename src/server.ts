@@ -23,6 +23,28 @@ const angularApp = new AngularNodeAppEngine();
  * });
  * ```
  */
+//create a rest api endpoint for /api/characters that returns a list of characters from the hp api https://hp-api.onrender.com/api/characters
+app.get('/api/characters', async (req, res) => {
+  try {
+    const response = await fetch('https://hp-api.onrender.com/api/characters');
+    const data = await response.json();
+    res.json(data);
+  } catch (error) {
+    console.error('Error fetching characters:', error);
+    res.status(500).json({ error: 'Failed to fetch characters' });
+  }
+});
+app.get('/api/getcharacterbyid/:id', async (req, res) => {
+  const { id } = req.params;
+  try {
+    const response = await fetch(`https://hp-api.onrender.com/api/character/${id}`);
+    const data = await response.json();
+    res.json(data);
+  } catch (error) {
+    console.error('Error fetching character:', error);
+    res.status(500).json({ error: 'Failed to fetch character' });
+  }
+});
 
 /**
  * Serve static files from /browser

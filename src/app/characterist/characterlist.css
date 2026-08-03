@@ -1,0 +1,102 @@
+.es-hero {
+  padding: 3rem 0 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.es-hero-badge {
+  background: var(--es-gradient-soft);
+  color: var(--es-primary-700);
+  border: 1px solid var(--es-border);
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+}
+
+.es-search-wrapper {
+  position: relative;
+}
+
+.es-search-input {
+  padding-left: 2.6rem;
+  padding-right: 1rem;
+  height: 48px;
+  background: #fff;
+  box-shadow: var(--es-shadow-sm);
+  border-radius: 999px;
+  border: 1px solid var(--es-border);
+}
+
+.es-search-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(109, 40, 217, 0.18), var(--es-shadow-sm);
+}
+
+.es-search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--es-muted);
+  pointer-events: none;
+}
+
+.es-card {
+  border: 1px solid var(--es-border);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: var(--es-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.es-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--es-shadow-lg);
+  border-color: rgba(109, 40, 217, 0.25);
+}
+
+.es-card-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ede9fe, #fce7f3);
+}
+
+.es-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.es-card:hover .es-card-img {
+  transform: scale(1.05);
+}
+
+.es-card-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: rgba(109, 40, 217, 0.45);
+  font-size: 3rem;
+}
+
+.es-card-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: rgba(31, 18, 53, 0.78);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+
+.card-title {
+  font-weight: 700;
+}

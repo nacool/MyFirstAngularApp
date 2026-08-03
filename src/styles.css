@@ -1,1 +1,151 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700&display=swap');
+
+:root {
+  --es-primary: #6d28d9;
+  --es-primary-600: #5b21b6;
+  --es-primary-700: #4c1d95;
+  --es-accent: #f59e0b;
+  --es-bg: #f5f3ff;
+  --es-surface: #ffffff;
+  --es-text: #1f1235;
+  --es-muted: #6b7280;
+  --es-border: rgba(109, 40, 217, 0.12);
+  --es-shadow-sm: 0 4px 12px rgba(76, 29, 149, 0.06);
+  --es-shadow-md: 0 10px 30px rgba(76, 29, 149, 0.10);
+  --es-shadow-lg: 0 20px 50px rgba(76, 29, 149, 0.18);
+  --es-gradient: linear-gradient(135deg, #6d28d9 0%, #9333ea 50%, #ec4899 100%);
+  --es-gradient-soft: linear-gradient(135deg, rgba(109, 40, 217, 0.08), rgba(236, 72, 153, 0.06));
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--es-text);
+  background:
+    radial-gradient(1000px 600px at 10% -10%, rgba(147, 51, 234, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(236, 72, 153, 0.08), transparent 60%),
+    var(--es-bg);
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+  padding-bottom: 3rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-wordmark {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.text-gradient {
+  background: var(--es-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: 0.6rem;
+  padding: 0.5rem 1.1rem;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--es-gradient);
+  border: none;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.30);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--es-gradient);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.40);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #059669, #10b981);
+  border: none;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background: linear-gradient(135deg, #047857, #059669);
+}
+
+.btn-outline-primary {
+  border-color: var(--es-primary);
+  color: var(--es-primary);
+}
+
+.btn-outline-primary:hover {
+  background: var(--es-primary);
+  color: #fff;
+}
+
+.card {
+  border: 1px solid var(--es-border);
+  border-radius: 1rem;
+  background-color: var(--es-surface);
+  box-shadow: var(--es-shadow-sm);
+  overflow: hidden;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.6rem;
+  border: 1px solid var(--es-border);
+  padding: 0.55rem 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--es-primary);
+  box-shadow: 0 0 0 0.2rem rgba(109, 40, 217, 0.15);
+}
+
+.badge.bg-accent {
+  background-color: var(--es-accent);
+  color: #1f1235;
+}
+
+a {
+  color: var(--es-primary-600);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--es-primary-700);
+}
+
+::selection {
+  background: rgba(109, 40, 217, 0.25);
+}

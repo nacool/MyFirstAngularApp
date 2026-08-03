@@ -1,0 +1,123 @@
+<app-loader></app-loader>
+
+<section class="es-hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="badge es-hero-badge mb-3">
+          <i class="bi bi-stars me-1"></i> Wizarding catalogue
+        </span>
+        <h1 class="display-5 fw-bold mb-2">
+          Meet the <span class="text-gradient">witches & wizards</span>
+        </h1>
+        <p class="lead text-secondary mb-0" style="max-width: 640px;">
+          Browse the residents of the wizarding world — view full profiles, add favourites to
+          your cart, and curate your own collection.
+        </p>
+      </div>
+      <div class="col-lg-4">
+        <div class="es-search-wrapper">
+          <i class="bi bi-search es-search-icon"></i>
+          <input
+            type="text"
+            class="form-control es-search-input"
+            placeholder="Search characters..."
+            [value]="searchTerm()"
+            (input)="searchTerm.set($any($event.target).value)" />
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="es-search-wrapper">
+          <i class="bi bi-search es-search-icon"></i>
+          <input type="checkbox" [(ngModel)]="searchTest" >
+        </div>
+        <p>searchTest value is {{searchTest ? "true": "false"}}</p>
+      </div>
+
+      
+    </div>
+  </div>
+</section>
+
+<div class="container">
+   @if (resourceCharacters.isLoading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary mb-3" role="status">
+        <span class="visually-hidden">Loading characters...</span>
+      </div>
+      <p class="text-muted">Loading characters...</p>
+    </div>
+  } @else if (resourceCharacters.error()) {
+    <div class="alert alert-danger" role="alert">
+      <i class="bi bi-exclamation-triangle me-2"></i>
+      <strong>Error loading characters.</strong> Please try again later.
+    </div>
+  } @else {
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h2 class="h4 mb-0">
+      <i class="bi bi-grid-3x3-gap me-2 text-gradient"></i>
+      Character List
+    </h2>
+    <span class="text-muted small">{{ filteredCharacters().length }} shown</span>
+  </div>
+}
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-4">
+    @for(character of filteredCharacters(); track character.id) {
+      <div class="col">
+        <article class="card es-card h-100">
+          <div class="es-card-media">
+            @if(character.image) {
+              <img
+                [ngSrc]="character.image"
+                width="270"
+                height="335"
+                class="es-card-img"
+                loading="lazy"
+                decoding="async"
+                [alt]="character.name"
+              />
+            } @else {
+              <div class="es-card-placeholder">
+                <i class="bi bi-person-bounding-box"></i>
+              </div>
+            }
+            @if(character.ancestry) {
+              <span class="badge es-card-badge">{{ character.ancestry }}</span>
+            }
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title mb-1">{{ character.name }}</h5>
+            @if(character.dateOfBirth) {
+              <p class="text-muted small mb-3">
+                <i class="bi bi-calendar3 me-1"></i>{{ character.dateOfBirth }}
+              </p>
+            } @else {
+              <p class="text-muted small mb-3"><i class="bi bi-calendar3 me-1"></i>Unknown</p>
+            }
+            <div class="mt-auto d-flex gap-2">
+              <button class="btn btn-primary flex-fill" (click)="viewCharacterDetails(character.id)">
+                <i class="bi bi-eye me-1"></i> View
+              </button>
+              <button class="btn btn-outline-primary" (click)="editCharacter(character.id)" aria-label="Edit">
+                <i class="bi bi-pencil"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    }
+  </div>
+
+  @if(filteredCharacters().length === 0) {
+    <div class="text-center text-muted py-5">
+      <i class="bi bi-search display-4 d-block mb-2 opacity-50"></i>
+      <p class="mb-0">No characters match your search.</p>
+    </div>
+  }
+
+  <div class="d-flex justify-content-center mt-5">
+    <app-pagination [currentPage]="currentPage()" [totalPages]="totalPages" (pageChanged)="currentPage.set($event)"></app-pagination>
+  </div>
+</div>

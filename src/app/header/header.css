@@ -1,0 +1,68 @@
+.es-navbar {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--es-border);
+  box-shadow: 0 6px 18px rgba(76, 29, 149, 0.06);
+  padding-block: 0.65rem;
+}
+
+.es-brand-mark {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  background: var(--es-gradient);
+  color: #fff;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.35);
+}
+
+.es-nav-link {
+  color: var(--es-text) !important;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem !important;
+  border-radius: 0.55rem;
+  margin-inline: 0.15rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.es-nav-link:hover {
+  background: rgba(109, 40, 217, 0.08);
+  color: var(--es-primary-700) !important;
+}
+
+.es-nav-link.active {
+  background: rgba(109, 40, 217, 0.12);
+  color: var(--es-primary-700) !important;
+}
+
+.es-cart-btn {
+  background: #fff;
+  border: 1px solid var(--es-border);
+  color: var(--es-primary-700);
+  font-weight: 600;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  box-shadow: var(--es-shadow-sm);
+}
+
+.es-cart-btn:hover {
+  background: var(--es-primary);
+  color: #fff;
+  border-color: var(--es-primary);
+}
+
+.es-cart-badge {
+  background: var(--es-accent);
+  color: #1f1235;
+  font-weight: 700;
+  font-size: 0.7rem;
+  border: 2px solid #fff;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(109, 40, 217, 0.18);
+}
